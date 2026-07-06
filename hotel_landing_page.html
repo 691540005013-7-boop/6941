@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Amour de Warmth Hotel | สัมผัสความอบอุ่นแห่งการพักผ่อน</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        warmWhite: '#FAF9F6',
+                        warmCream: '#F4F0EA',
+                        warmBeige: '#EAE3D9',
+                        warmGold: '#C4A484',
+                        warmDark: '#2C2A29',
+                        warmMuted: '#706E6B'
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Prompt', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Style Customizations -->
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #FAF9F6;
+            color: #2C2A29;
+        }
+        .font-serif-header {
+            font-family: 'Playfair Display', 'Prompt', serif;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-warmWhite/90 backdrop-blur-md border-b border-warmBeige transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex flex-col items-center lg:items-start">
+                <span class="text-2xl font-bold tracking-widest text-warmDark font-serif-header">L'AMOUR</span>
+                <span class="text-xs uppercase tracking-[0.25em] text-warmGold -mt-1">Warmth Hotel</span>
+            </a>
+
+            <!-- Desktop Menu (3 เมนูหลักตามโจทย์) -->
+            <div class="hidden md:flex space-x-10 items-center">
+                <a href="#home" class="text-sm font-medium hover:text-warmGold transition-colors uppercase tracking-wider text-warmDark">เคาน์เตอร์บริการ</a>
+                <a href="#rooms" class="text-sm font-medium hover:text-warmGold transition-colors uppercase tracking-wider text-warmDark">ห้องพักอบอุ่น</a>
+                <a href="#amenities" class="text-sm font-medium hover:text-warmGold transition-colors uppercase tracking-wider text-warmDark">บริการ & คาเฟ่</a>
+            </div>
+
+            <!-- CTA Button -->
+            <div class="hidden md:block">
+                <a href="#rooms" class="bg-warmDark text-warmWhite hover:bg-warmGold hover:text-warmDark px-6 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 shadow-md">
+                    จองห้องพัก
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-warmDark focus:outline-none" id="mobile-menu-btn" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div class="hidden md:hidden w-full bg-warmWhite border-t border-warmBeige py-4 px-6 space-y-4 shadow-lg absolute top-full left-0 transition-all duration-300" id="mobile-menu">
+            <a href="#home" class="block text-base font-medium py-2 border-b border-warmCream text-warmDark" onclick="toggleMenu()">เคาน์เตอร์บริการ</a>
+            <a href="#rooms" class="block text-base font-medium py-2 border-b border-warmCream text-warmDark" onclick="toggleMenu()">ห้องพักอบอุ่น</a>
+            <a href="#amenities" class="block text-base font-medium py-2 text-warmDark" onclick="toggleMenu()">บริการ & คาเฟ่</a>
+            <div class="pt-4">
+                <a href="#rooms" class="block text-center bg-warmDark text-warmWhite py-3 rounded-xl font-semibold tracking-wider" onclick="toggleMenu()">
+                    จองห้องพักตอนนี้
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (หน้าเคาน์เตอร์บริการต้อนรับ) -->
+    <header id="home" class="relative min-h-screen pt-24 flex items-center bg-cover bg-center" style="background-image: linear-gradient(rgba(44, 42, 41, 0.45), rgba(44, 42, 41, 0.55)), url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80');">
+        <!-- Overlay Layer for softer feel -->
+        <div class="absolute inset-0 bg-gradient-to-t from-warmWhite via-transparent to-black/30 z-0"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-16 w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Header Intro Text -->
+            <div class="lg:col-span-7 text-white space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-semibold tracking-widest uppercase">
+                    <span class="w-2 h-2 rounded-full bg-warmGold animate-pulse"></span>
+                    อบอุ่นใจเสมือนบ้านหลังที่สอง
+                </div>
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-light font-serif-header leading-tight text-white">
+                    สัมผัสแรกแห่ง <br class="hidden md:inline">
+                    <span class="font-normal italic text-warmGold">ความอบอุ่นบริสุทธิ์</span>
+                </h1>
+                <p class="text-base md:text-lg text-white/90 font-light max-w-xl leading-relaxed">
+                    ต้อนรับคุณด้วยสถาปัตยกรรมสีขาวนวลตาและสไตล์มินิมอลผสานความหรูหรา เจ้าหน้าที่บริการพร้อมดูแลท่านตั้งแต่ก้าวแรก ณ เคาน์เตอร์ต้อนรับส่วนหน้าตลอด 24 ชั่วโมง
+                </p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#rooms" class="bg-warmGold hover:bg-white text-warmDark hover:text-warmGold px-8 py-4 rounded-full font-semibold text-sm transition-all duration-300 shadow-xl flex items-center gap-2">
+                        <span>ชมห้องพักที่พร้อมให้บริการ</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Visual Highlight (Elegant Front Counter Detail) -->
+            <div class="lg:col-span-5 hidden lg:block">
+                <div class="bg-white/85 backdrop-blur-md p-8 rounded-3xl shadow-2xl border border-white/20 text-warmDark relative overflow-hidden">
+                    <div class="absolute -right-16 -top-16 w-40 h-40 bg-warmGold/10 rounded-full blur-2xl"></div>
+                    <div class="relative space-y-4">
+                        <p class="text-xs uppercase tracking-widest text-warmGold font-semibold">Front Desk Reception</p>
+                        <h3 class="text-2xl font-serif-header font-bold text-warmDark">เคาน์เตอร์ต้อนรับ 24 ชั่วโมง</h3>
+                        <p class="text-sm text-warmMuted font-light leading-relaxed">
+                            เจ้าหน้าที่ต้อนรับของเราพร้อมให้บริการเช็คอิน เช็คเอาท์ ตลอดจนแนะนำสถานที่ท่องเที่ยวท้องถิ่น เพื่อให้ท่านได้รับความสะดวกสบายสูงสุดเสมือนอยู่บ้านของตนเอง
+                        </p>
+                        <div class="border-t border-warmBeige pt-4 mt-2 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-warmGold/20 flex items-center justify-center text-warmGold">
+                                    <i class="fa-solid fa-bell"></i>
+                                </div>
+                                <span class="text-xs font-semibold text-warmDark">บริการเรียกต้อนรับด่วน</span>
+                            </div>
+                            <span class="text-xs text-warmGold font-bold">กดสัญลักษณ์</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BOOKING QUICK ENGINE -->
+    <section class="relative z-20 -mt-16 max-w-6xl mx-auto px-6">
+        <div class="bg-white rounded-3xl shadow-xl p-6 lg:p-8 border border-warmBeige">
+            <h3 class="text-lg font-semibold text-warmDark mb-4 flex items-center gap-2 font-serif-header">
+                <i class="fa-solid fa-calendar-check text-warmGold"></i>
+                <span>เช็คห้องพักว่าง & ราคาพิเศษ</span>
+            </h3>
+            <form id="booking-form" onsubmit="event.preventDefault(); submitQuickSearch();" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+                <!-- Check-in Date -->
+                <div>
+                    <label class="block text-xs font-medium text-warmMuted mb-2 uppercase tracking-wider">วันเช็คอิน</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-calendar absolute left-4 top-1/2 -translate-y-1/2 text-warmGold text-sm"></i>
+                        <input type="date" required id="checkin" class="w-full bg-warmWhite border border-warmBeige rounded-xl pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-warmGold/50 text-warmDark">
+                    </div>
+                </div>
+                <!-- Check-out Date -->
+                <div>
+                    <label class="block text-xs font-medium text-warmMuted mb-2 uppercase tracking-wider">วันเช็คเอาท์</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-calendar absolute left-4 top-1/2 -translate-y-1/2 text-warmGold text-sm"></i>
+                        <input type="date" required id="checkout" class="w-full bg-warmWhite border border-warmBeige rounded-xl pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-warmGold/50 text-warmDark">
+                    </div>
+                </div>
+                <!-- Guest Count -->
+                <div>
+                    <label class="block text-xs font-medium text-warmMuted mb-2 uppercase tracking-wider">จำนวนผู้เข้าพัก</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user-group absolute left-4 top-1/2 -translate-y-1/2 text-warmGold text-sm"></i>
+                        <select id="guests" class="w-full bg-warmWhite border border-warmBeige rounded-xl pl-11 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-warmGold/50 text-warmDark appearance-none">
+                            <option value="1">ผู้ใหญ่ 1 ท่าน</option>
+                            <option value="2" selected>ผู้ใหญ่ 2 ท่าน</option>
+                            <option value="3">ผู้ใหญ่ 3 ท่าน</option>
+                            <option value="4">ครอบครัว (4+ ท่าน)</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-warmMuted text-xs pointer-events-none"></i>
+                    </div>
+                </div>
+                <!-- Submit Button -->
+                <div>
+                    <button type="submit" class="w-full bg-warmGold hover:bg-warmDark text-white py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 shadow-md hover:shadow-lg">
+                        ค้นหาห้องพักว่าง
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- RECEPTION & LOBBY DETAIL SECTION -->
+    <section class="py-24 max-w-7xl mx-auto px-6 lg:px-12 bg-warmWhite">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            
+            <!-- Left Side: Reception Lobby Details & Highlight Features -->
+            <div class="space-y-8 order-2 lg:order-1">
+                <div class="space-y-4">
+                    <span class="text-xs font-bold tracking-[0.2em] text-warmGold uppercase block">Welcome Space</span>
+                    <h2 class="text-3xl lg:text-4xl font-serif-header text-warmDark leading-snug">
+                        เคาน์เตอร์ต้อนรับสีขาวครีม <br class="hidden md:inline">
+                        สัมผัสแรกอันน่าจดจำและอบอุ่น
+                    </h2>
+                    <p class="text-warmMuted font-light leading-relaxed">
+                        ยินดีต้อนรับสู่ <span class="text-warmDark font-medium">L'Amour de Warmth</span> ที่ซึ่งความงดงามของแสงธรรมชาติและโทนห้องสไตล์ Minimal Warm-White ได้มาบรรจบกัน เคาน์เตอร์ต้อนรับหินอ่อนสไตล์นอร์ดิกถูกออกแบบมาให้มอบความรู้สึกโปร่งสบายและสงบตั้งแต่ก้าวแรกที่คุณสัมผัส
+                    </p>
+                </div>
+
+                <!-- Icons Highlights -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex gap-4 items-start">
+                        <div class="w-12 h-12 rounded-xl bg-warmCream flex items-center justify-center text-warmGold flex-shrink-0">
+                            <i class="fa-solid fa-clock-rotate-left text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-warmDark text-sm">บริการรวดเร็ว</h4>
+                            <p class="text-xs text-warmMuted font-light mt-1">เช็คอิน-เช็คเอาท์ทันใจภายใน 5 นาที ไร้กังวล</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <div class="w-12 h-12 rounded-xl bg-warmCream flex items-center justify-center text-warmGold flex-shrink-0">
+                            <i class="fa-solid fa-mug-hot text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-warmDark text-sm">Welcome Drink พิเศษ</h4>
+                            <p class="text-xs text-warmMuted font-light mt-1">ชากลิ่นดอกไม้อุ่นๆ และคุ้กกี้โฮมเมดสูตรของทางโรงแรม</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <div class="w-12 h-12 rounded-xl bg-warmCream flex items-center justify-center text-warmGold flex-shrink-0">
+                            <i class="fa-solid fa-shield-halved text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-warmDark text-sm">ระบบความปลอดภัย</h4>
+                            <p class="text-xs text-warmMuted font-light mt-1">กล้องวงจรปิดรอบทิศทางและการรักษาความปลอดภัย 24 ชม.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <div class="w-12 h-12 rounded-xl bg-warmCream flex items-center justify-center text-warmGold flex-shrink-0">
+                            <i class="fa-solid fa-suitcase text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-warmDark text-sm">ฝากสัมภาระฟรี</h4>
+                            <p class="text-xs text-warmMuted font-light mt-1">สามารถฝากกระเป๋าเดินทางไว้ก่อนเวลาเช็คอินได้โดยไม่มีค่าใช้จ่าย</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Double Image Frame Showcase (Front Counter & Cozy Vibe) -->
+            <div class="grid grid-cols-12 gap-4 order-1 lg:order-2">
+                <!-- Large Image (Counter Lobby) -->
+                <div class="col-span-8 relative">
+                    <div class="overflow-hidden rounded-3xl shadow-lg aspect-[4/5] border border-warmBeige">
+                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="โรงแรมเคาน์เตอร์ต้อนรับ" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-lg border border-warmBeige text-center hidden sm:block">
+                        <span class="text-3xl font-bold text-warmGold font-serif-header">4.9</span>
+                        <span class="block text-xs text-warmMuted">คะแนนความพึงพอใจลูกค้า</span>
+                    </div>
+                </div>
+                <!-- Small Floating Image (Warm Light Corner) -->
+                <div class="col-span-4 flex flex-col justify-end space-y-4">
+                    <div class="overflow-hidden rounded-2xl shadow-lg aspect-square border border-warmBeige">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=400&q=80" alt="กาแฟต้อนรับหน้าล็อบบี้" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="overflow-hidden rounded-2xl shadow-lg aspect-[3/4] border border-warmBeige">
+                        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=400&q=80" alt="บรรยากาศทางเข้าโรงแรมอบอุ่น" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- HOTEL ROOMS SECTION (ภาพห้องพักโทนขาวอบอุ่น) -->
+    <section id="rooms" class="py-24 bg-warmCream">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <!-- Header section -->
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-bold tracking-[0.25em] text-warmGold uppercase block">Sweet Escape</span>
+                <h2 class="text-3xl md:text-5xl font-serif-header text-warmDark">ห้องพักโทนขาวอบอุ่นสไตล์มูจิ-สแกนดิเนเวียน</h2>
+                <p class="text-sm md:text-base text-warmMuted font-light leading-relaxed">
+                    ทุกห้องออกแบบมาอย่างประณีตด้วยโทนสีเบจ ครีม ขาว นุ่มละมุนตา พร้อมผ้าปูที่นอนฝ้ายออร์แกนิก 100% สัมผัสนุ่มสบาย และสิ่งอำนวยความสะดวกครบครัน
+                </p>
+            </div>
+
+            <!-- Rooms Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Room Type 1: Deluxe Room -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-warmBeige group hover:shadow-xl transition-all duration-300">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80" alt="Cozy Deluxe Room" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-white/95 text-warmGold text-xs font-bold tracking-wider px-3 py-1.5 rounded-full uppercase shadow-md">Popular</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-serif-header font-semibold text-warmDark">Cozy Deluxe Room</h3>
+                                <p class="text-xs text-warmMuted mt-1"><i class="fa-solid fa-arrows-up-to-line mr-1"></i> 32 ตารางเมตร | เตียงเดี่ยวขนาดใหญ่ (King Size)</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-warmMuted block">เริ่มต้น</span>
+                                <span class="text-xl font-bold text-warmGold">฿2,200</span><span class="text-xs text-warmMuted">/คืน</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-warmMuted font-light leading-relaxed">
+                            สัมผัสกับแสงยามเช้าผ่านหน้าต่างบานกว้าง ตกแต่งด้วยงานไม้สีกราวด์นวลและฟูกที่นอนหนานุ่มเป็นพิเศษ
+                        </p>
+                        <!-- Amenities small icon bar -->
+                        <div class="flex gap-4 border-t border-b border-warmCream py-3 text-warmMuted text-xs">
+                            <span><i class="fa-solid fa-wifi text-warmGold mr-1"></i> Free Wi-Fi</span>
+                            <span><i class="fa-solid fa-snowflake text-warmGold mr-1"></i> แอร์เงียบพิเศษ</span>
+                            <span><i class="fa-solid fa-bathtub text-warmGold mr-1"></i> อ่างอาบน้ำ</span>
+                        </div>
+                        <div class="pt-2">
+                            <button onclick="openBookingModal('Cozy Deluxe Room', 2200)" class="w-full bg-warmDark hover:bg-warmGold text-warmWhite hover:text-warmDark py-3 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors duration-300">
+                                ตรวจสอบห้องว่าง & จอง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room Type 2: Serene Suite -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-warmBeige group hover:shadow-xl transition-all duration-300">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80" alt="Serene Suite Room" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-warmGold text-white text-xs font-bold tracking-wider px-3 py-1.5 rounded-full uppercase shadow-md">Recommended</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-serif-header font-semibold text-warmDark">Serene Premier Suite</h3>
+                                <p class="text-xs text-warmMuted mt-1"><i class="fa-solid fa-arrows-up-to-line mr-1"></i> 48 ตารางเมตร | โซนนั่งเล่นและอ่างจากุซซี่</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-warmMuted block">เริ่มต้น</span>
+                                <span class="text-xl font-bold text-warmGold">฿3,800</span><span class="text-xs text-warmMuted">/คืน</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-warmMuted font-light leading-relaxed">
+                            ห้องสูทกว้างขวางมีโซนห้องนั่งเล่นเพื่อความเป็นส่วนตัว ตกแต่งสไตล์มินิมอล พร้อมสปาทรีทเมนต์แบบส่วนตัวภายในห้อง
+                        </p>
+                        <!-- Amenities small icon bar -->
+                        <div class="flex gap-4 border-t border-b border-warmCream py-3 text-warmMuted text-xs">
+                            <span><i class="fa-solid fa-wifi text-warmGold mr-1"></i> Free Wi-Fi</span>
+                            <span><i class="fa-solid fa-utensils text-warmGold mr-1"></i> อาหารเช้าฟรี</span>
+                            <span><i class="fa-solid fa-tv text-warmGold mr-1"></i> ทีวี 4K 55"</span>
+                        </div>
+                        <div class="pt-2">
+                            <button onclick="openBookingModal('Serene Premier Suite', 3800)" class="w-full bg-warmDark hover:bg-warmGold text-warmWhite hover:text-warmDark py-3 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors duration-300">
+                                ตรวจสอบห้องว่าง & จอง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room Type 3: Warm Family Nest -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-warmBeige group hover:shadow-xl transition-all duration-300">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=800&q=80" alt="Warm Family Loft" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-4 right-4 bg-white/95 text-warmGold text-xs font-bold tracking-wider px-3 py-1.5 rounded-full uppercase shadow-md">Best Value</span>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-xl font-serif-header font-semibold text-warmDark">Warm Family Nest</h3>
+                                <p class="text-xs text-warmMuted mt-1"><i class="fa-solid fa-arrows-up-to-line mr-1"></i> 64 ตารางเมตร | 2 เตียงใหญ่ (Double Queen Beds)</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-warmMuted block">เริ่มต้น</span>
+                                <span class="text-xl font-bold text-warmGold">฿4,500</span><span class="text-xs text-warmMuted">/คืน</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-warmMuted font-light leading-relaxed">
+                            เหมาะอย่างยิ่งสำหรับการพักผ่อนแบบครอบครัว พื้นที่กว้างมีของเล่นเด็กพรีเมียมแนวรักษ์โลก และมุมปิกนิกขนาดย่อม
+                        </p>
+                        <!-- Amenities small icon bar -->
+                        <div class="flex gap-4 border-t border-b border-warmCream py-3 text-warmMuted text-xs">
+                            <span><i class="fa-solid fa-baby text-warmGold mr-1"></i> ปลอดภัยสำหรับเด็ก</span>
+                            <span><i class="fa-solid fa-kitchen-set text-warmGold mr-1"></i> ครัวขนาดเล็ก</span>
+                            <span><i class="fa-solid fa-mug-hot text-warmGold mr-1"></i> ชงกาแฟสด</span>
+                        </div>
+                        <div class="pt-2">
+                            <button onclick="openBookingModal('Warm Family Nest', 4500)" class="w-full bg-warmDark hover:bg-warmGold text-warmWhite hover:text-warmDark py-3 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors duration-300">
+                                ตรวจสอบห้องว่าง & จอง
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AMENITIES & CAFÉ SECTION -->
+    <section id="amenities" class="py-24 bg-warmWhite">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Details Content -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div class="space-y-4">
+                        <span class="text-xs font-bold tracking-[0.2em] text-warmGold uppercase block">L'Amour Lifestyle</span>
+                        <h2 class="text-3xl md:text-4xl font-serif-header text-warmDark">เบเกอรี่โฮมเมดและกาแฟดริปอุ่นร้อนตลอดเช้า</h2>
+                        <p class="text-warmMuted font-light leading-relaxed">
+                            ที่คาเฟ่ริมหน้าต่างชั้นล็อบบี้ของเรา พร้อมบริการอาหารเช้าทำมือ ขนมปังอบสดใหม่ทุกเช้า และกาแฟคั่วบดคุณภาพเยี่ยม ส่งตรงจากสวนกาแฟยั่งยืนภาคเหนือของไทย เพื่อเปิดสัมผัสความสุขของคุณในทุกๆ วัน
+                        </p>
+                    </div>
+
+                    <!-- Highlight List items -->
+                    <ul class="space-y-4 text-sm text-warmDark font-light">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-warmGold text-lg"></i>
+                            <span>เมล็ดกาแฟ Specialty คัดเกรดพรีเมียม</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-warmGold text-lg"></i>
+                            <span>เบเกอรี่อบใหม่ไร้สารเสริม ปลอดไขมันทรานส์</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-warmGold text-lg"></i>
+                            <span>มุมถ่ายภาพและนั่งทำงานเงียบสงบพร้อมวิวแมกไม้</span>
+                        </li>
+                    </ul>
+
+                    <div>
+                        <a href="#rooms" class="inline-flex items-center gap-2 bg-warmDark hover:bg-warmGold text-warmWhite hover:text-warmDark px-6 py-3 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-300">
+                            <span>สำรองบริการเช็คอินล่วงหน้า</span>
+                            <i class="fa-solid fa-angles-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Visual Showcase Carousel/Grid of Amenities -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Amenity item 1 -->
+                    <div class="bg-warmCream rounded-3xl p-6 border border-warmBeige space-y-4 hover:translate-y-[-5px] transition-transform duration-300">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-warmGold shadow-sm">
+                            <i class="fa-solid fa-spa text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-warmDark">สปาโคลนธรรมชาติตะวันออก</h4>
+                        <p class="text-xs text-warmMuted font-light leading-relaxed">
+                            ให้ความรู้สึกสบายผิวหน้าและผิวกายด้วยสมุนไพรออร์แกนิกและน้ำแร่ร้อนธรรมชาติบำบัด
+                        </p>
+                    </div>
+                    <!-- Amenity item 2 -->
+                    <div class="bg-warmCream rounded-3xl p-6 border border-warmBeige space-y-4 hover:translate-y-[-5px] transition-transform duration-300">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-warmGold shadow-sm">
+                            <i class="fa-solid fa-wifi text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-warmDark">เครือข่ายความเร็วสูงพิเศษ</h4>
+                        <p class="text-xs text-warmMuted font-light leading-relaxed">
+                            Wi-Fi 6 ครอบคลุมทั่วถึงทุกจุดในโรงแรม เหมาะอย่างยิ่งสำหรับการทำงานทางไกลและพักผ่อนหย่อนใจ
+                        </p>
+                    </div>
+                    <!-- Amenity item 3 -->
+                    <div class="bg-warmCream rounded-3xl p-6 border border-warmBeige space-y-4 hover:translate-y-[-5px] transition-transform duration-300">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-warmGold shadow-sm">
+                            <i class="fa-solid fa-dumbbell text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-warmDark">ฟิตเนสสตูดิโอ</h4>
+                        <p class="text-xs text-warmMuted font-light leading-relaxed">
+                            เพียบพร้อมด้วยอุปกรณ์ยกน้ำหนักและลู่วิ่งแบบสแกนดิเนเวียหันหน้าสู่วิวสวนสีเขียวสะดุดตา
+                        </p>
+                    </div>
+                    <!-- Amenity item 4 -->
+                    <div class="bg-warmCream rounded-3xl p-6 border border-warmBeige space-y-4 hover:translate-y-[-5px] transition-transform duration-300">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-warmGold shadow-sm">
+                            <i class="fa-solid fa-bicycle text-xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-warmDark">บริการจักรยานฟรี</h4>
+                        <p class="text-xs text-warmMuted font-light leading-relaxed">
+                            ยืมจักรยานสไตล์วินเทจปั่นชมเมือง สัมผัสวิถีชีวิตผู้คนและธรรมชาติยามเช้าอันน่าจดจำ
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="py-20 bg-warmCream/60 border-t border-b border-warmBeige">
+        <div class="max-w-5xl mx-auto px-6 text-center space-y-8">
+            <span class="text-xs font-bold tracking-[0.25em] text-warmGold uppercase block">Guest Experiences</span>
+            <i class="fa-solid fa-quote-left text-4xl text-warmGold/40"></i>
+            <p class="text-xl md:text-2xl font-light font-serif-header italic text-warmDark max-w-3xl mx-auto leading-relaxed">
+                "การต้อนรับที่เคาน์เตอร์ด้านหน้าอบอุ่นมากค่ะ ตั้งแต่ Welcome Drink และรอยยิ้มของพนักงาน ห้องพักสะอาดสะอ้านโทนสีขาวครีมช่วยให้รู้สึกผ่อนคลาย พักผ่อนได้อย่างเต็มอิ่มจริงๆ แนะนำเลยค่ะ!"
+            </p>
+            <div class="flex items-center justify-center gap-3">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&h=150&q=80" alt="คุณพิมลดา Guest" class="w-12 h-12 rounded-full object-cover border-2 border-warmGold">
+                <div class="text-left">
+                    <h5 class="text-sm font-semibold text-warmDark">คุณกัญญาภัทร ลักษณาวิมล</h5>
+                    <p class="text-xs text-warmMuted">ผู้เข้าพักห้อง Cozy Deluxe Room (มิถุนายน 2026)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING SUCCESS TOAST / MESSAGE BOX (No Alert Guardrail) -->
+    <div id="booking-toast" class="fixed top-24 right-6 bg-white/95 backdrop-blur-md border border-warmBeige text-warmDark px-6 py-4 rounded-2xl shadow-2xl z-50 flex items-start gap-4 max-w-md transform translate-x-full transition-transform duration-500 ease-out">
+        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600 flex-shrink-0">
+            <i class="fa-solid fa-circle-check text-xl"></i>
+        </div>
+        <div>
+            <h4 class="text-sm font-bold text-warmDark">ส่งคำจองสำเร็จแล้ว!</h4>
+            <p class="text-xs text-warmMuted mt-1">
+                ระบบได้รับข้อมูลของคุณแล้ว เจ้าหน้าที่เคาน์เตอร์ของเราจะติดต่อกลับทางโทรศัพท์หรืออีเมลใน 15 นาทีนี้เพื่อส่งเอกสารยืนยัน
+            </p>
+        </div>
+        <button onclick="closeToast()" class="text-warmMuted hover:text-warmDark ml-2">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <!-- BOOKING INTERACTIVE DIALOG MODAL -->
+    <div id="booking-modal" class="fixed inset-0 bg-warmDark/60 backdrop-blur-sm z-50 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white rounded-3xl max-w-xl w-full mx-4 overflow-hidden shadow-2xl border border-warmBeige flex flex-col transform scale-95 transition-transform duration-300">
+            <!-- Modal Header -->
+            <div class="bg-warmCream px-6 py-5 border-b border-warmBeige flex justify-between items-center">
+                <div>
+                    <span class="text-xs font-bold text-warmGold uppercase tracking-wider block">Booking Request</span>
+                    <h3 class="text-xl font-bold font-serif-header text-warmDark" id="modal-room-title">Cozy Room Booking</h3>
+                </div>
+                <button onclick="closeBookingModal()" class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-warmDark hover:bg-warmBeige transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <!-- Modal Body Form -->
+            <form id="modal-form" onsubmit="event.preventDefault(); submitDetailedBooking();" class="p-6 space-y-4 overflow-y-auto max-h-[70vh]">
+                <input type="hidden" id="modal-room-price">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-warmDark mb-1">ชื่อจริง - นามสกุล *</label>
+                        <input type="text" required placeholder="เช่น นายประเสริฐ ชื่นใจ" id="modal-name" class="w-full bg-warmWhite border border-warmBeige rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-warmGold/50">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-warmDark mb-1">เบอร์โทรศัพท์ติดต่อ *</label>
+                        <input type="tel" required placeholder="เช่น 081-234-5678" id="modal-phone" class="w-full bg-warmWhite border border-warmBeige rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-warmGold/50">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-warmDark mb-1">ที่อยู่อีเมล *</label>
+                    <input type="email" required placeholder="เช่น user@example.com" id="modal-email" class="w-full bg-warmWhite border border-warmBeige rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-warmGold/50">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-warmDark mb-1">วันที่เช็คอิน *</label>
+                        <input type="date" required id="modal-checkin" onchange="calculateTotalPrice()" class="w-full bg-warmWhite border border-warmBeige rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-warmGold/50">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-warmDark mb-1">วันที่เช็คเอาท์ *</label>
+                        <input type="date" required id="modal-checkout" onchange="calculateTotalPrice()" class="w-full bg-warmWhite border border-warmBeige rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-warmGold/50">
+                    </div>
+                </div>
+
+                <!-- Price Breakdown Realtime Info -->
+                <div class="bg-warmCream p-4 rounded-2xl border border-warmBeige space-y-2">
+                    <div class="flex justify-between text-xs text-warmMuted">
+                        <span>ราคาต่อคืน:</span>
+                        <span id="label-night-price">฿0</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-warmMuted">
+                        <span>จำนวนคืน:</span>
+                        <span id="label-nights">0 คืน</span>
+                    </div>
+                    <div class="border-t border-warmBeige pt-2 flex justify-between text-sm font-bold text-warmDark">
+                        <span>ยอดรวมโดยประมาณ:</span>
+                        <span class="text-warmGold text-lg" id="label-total-price">฿0</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-warmDark mb-1">คำขอพิเศษจากผู้เข้าพัก (ถ้ามี)</label>
+                    <textarea rows="2" placeholder="เช่น ขอเตียงนอนเด็กเล็กเพิ่ม, ไม่สูบบุหรี่, เช็คอินล่าช้ากว่ากำหนด" class="w-full bg-warmWhite border border-warmBeige rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-warmGold/50"></textarea>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full bg-warmGold hover:bg-warmDark text-white py-3.5 rounded-xl font-semibold text-sm transition-colors duration-300 shadow-md">
+                        ยืนยันความประสงค์จองและชำระเงินที่หน้าเคาน์เตอร์
+                    </button>
+                    <p class="text-[10px] text-warmMuted text-center mt-2">
+                        * ไม่มีหักเงินทันที คุณสามารถเปลี่ยนแปลงหรือยกเลิกการจองได้ฟรีก่อนเข้าพัก 24 ชั่วโมง
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER SECTION -->
+    <footer class="bg-warmDark text-warmWhite pt-20 pb-12 border-t border-warmBeige">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+            <!-- Footer Info Column -->
+            <div class="md:col-span-5 space-y-6">
+                <div class="flex flex-col">
+                    <span class="text-2xl font-bold tracking-widest font-serif-header">L'AMOUR</span>
+                    <span class="text-xs uppercase tracking-[0.25em] text-warmGold -mt-1">Warmth Hotel</span>
+                </div>
+                <p class="text-xs text-warmWhite/60 font-light leading-relaxed max-w-sm">
+                    โรงแรมบูทีคที่หลอมรวมสถาปัตยกรรมสีขาวโมเดิร์น สัมผัสธรรมชาติอบอุ่นและการต้อนรับที่ใส่ใจ เพื่อให้ทุกคืนที่พักผ่อนเปี่ยมด้วยความรื่นรมย์และอบอุ่นใจ
+                </p>
+                <!-- Social media buttons -->
+                <div class="flex gap-4">
+                    <a href="#" class="w-8 h-8 rounded-full bg-white/10 hover:bg-warmGold hover:text-warmDark transition-all flex items-center justify-center text-sm"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-white/10 hover:bg-warmGold hover:text-warmDark transition-all flex items-center justify-center text-sm"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-white/10 hover:bg-warmGold hover:text-warmDark transition-all flex items-center justify-center text-sm"><i class="fa-brands fa-line"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-white/10 hover:bg-warmGold hover:text-warmDark transition-all flex items-center justify-center text-sm"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <!-- Footer Quick Links (3 เมนูหลักตามโจทย์) -->
+            <div class="md:col-span-3 space-y-4">
+                <h4 class="text-xs uppercase tracking-widest text-warmGold font-bold">เมนูเด่นของเรา</h4>
+                <ul class="space-y-2 text-xs text-warmWhite/75 font-light">
+                    <li><a href="#home" class="hover:text-warmGold transition-colors">เคาน์เตอร์ต้อนรับส่วนหน้า</a></li>
+                    <li><a href="#rooms" class="hover:text-warmGold transition-colors">ห้องพักบรรยากาศอุ่นละมุน</a></li>
+                    <li><a href="#amenities" class="hover:text-warmGold transition-colors">บริการสปา คาเฟ่ & ดริปกาแฟ</a></li>
+                    <li><a href="#" class="hover:text-warmGold transition-colors">นโยบายความเป็นส่วนตัว</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact/Location Column -->
+            <div class="md:col-span-4 space-y-4">
+                <h4 class="text-xs uppercase tracking-widest text-warmGold font-bold">ติดต่อเรา</h4>
+                <div class="space-y-3 text-xs text-warmWhite/75 font-light">
+                    <p class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot text-warmGold mt-0.5"></i>
+                        <span>129 ถนนสุขุมวิท เขตวัฒนา กรุงเทพมหานคร 10110 ประเทศไทย (ใกล้สถานี BTS)</span>
+                    </p>
+                    <p class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-warmGold"></i>
+                        <span>+66 (0) 2 123 4567</span>
+                    </p>
+                    <p class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-warmGold"></i>
+                        <span>reception@lamourhotel.com</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright Statement -->
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p class="text-[11px] text-warmWhite/40 font-light">&copy; 2026 L'Amour de Warmth Hotel. สงวนลิขสิทธิ์ทุกประการ.</p>
+            <p class="text-[11px] text-warmWhite/40 font-light flex flex-col sm:flex-row items-center gap-1 sm:gap-2 text-center sm:text-right">
+                <span>จัดทำโดย: <strong class="text-warmGold font-medium">ณิชชา อะรัมย์</strong> & <strong class="text-warmGold font-medium">ลลิตา สมโสม</strong></span>
+                <span class="hidden sm:inline">•</span>
+                <span>สร้างสรรค์ด้วยความอบอุ่นในโทนสีขาวมินิมอล</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC CONTROLS -->
+    <script>
+        // Set standard default dates for reservation search
+        window.addEventListener('load', () => {
+            const checkinInput = document.getElementById('checkin');
+            const checkoutInput = document.getElementById('checkout');
+            const modalCheckin = document.getElementById('modal-checkin');
+            const modalCheckout = document.getElementById('modal-checkout');
+
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+
+            const formatDate = (date) => {
+                const d = new Date(date);
+                let month = '' + (d.getMonth() + 1);
+                let day = '' + d.getDate();
+                const year = d.getFullYear();
+
+                if (month.length < 2) month = '0' + month;
+                if (day.length < 2) day = '0' + day;
+
+                return [year, month, day].join('-');
+            };
+
+            const checkinVal = formatDate(today);
+            const checkoutVal = formatDate(tomorrow);
+
+            if (checkinInput) checkinInput.value = checkinVal;
+            if (checkoutInput) checkoutInput.value = checkoutVal;
+            if (modalCheckin) modalCheckin.value = checkinVal;
+            if (modalCheckout) modalCheckout.value = checkoutVal;
+        });
+
+        // Toggle mobile drawer navbar menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function toggleMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Change navbar look on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md', 'py-3');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('shadow-md', 'py-3');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        // Quick Search Form Action
+        function submitQuickSearch() {
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            const guests = document.getElementById('guests').options[document.getElementById('guests').selectedIndex].text;
+
+            // Prefill modal form
+            document.getElementById('modal-checkin').value = checkin;
+            document.getElementById('modal-checkout').value = checkout;
+
+            // Trigger modal opening on Deluxe Room by default
+            openBookingModal('Cozy Deluxe Room', 2200);
+        }
+
+        // Open Booking Details Dialog Modal
+        function openBookingModal(roomName, pricePerNight) {
+            const modal = document.getElementById('booking-modal');
+            document.getElementById('modal-room-title').innerText = `จองห้อง: ${roomName}`;
+            document.getElementById('modal-room-price').value = pricePerNight;
+            document.getElementById('label-night-price').innerText = `฿${pricePerNight.toLocaleString()}`;
+
+            // Make modal visible
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            const modalBox = modal.querySelector('div');
+            modalBox.classList.remove('scale-95');
+            modalBox.classList.add('scale-100');
+
+            calculateTotalPrice();
+        }
+
+        // Close Booking Details Dialog Modal
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            const modalBox = modal.querySelector('div');
+            modalBox.classList.remove('scale-100');
+            modalBox.classList.add('scale-95');
+        }
+
+        // Calculate Realtime Total Price inside Booking Modal
+        function calculateTotalPrice() {
+            const checkinDate = new Date(document.getElementById('modal-checkin').value);
+            const checkoutDate = new Date(document.getElementById('modal-checkout').value);
+            const pricePerNight = parseFloat(document.getElementById('modal-room-price').value) || 0;
+
+            const timeDiff = checkoutDate.getTime() - checkinDate.getTime();
+            let numNights = Math.ceil(timeDiff / (1000 * 3600 * 24));
+
+            if (numNights <= 0 || isNaN(numNights)) {
+                numNights = 1; // Default fall back
+            }
+
+            const total = numNights * pricePerNight;
+
+            document.getElementById('label-nights').innerText = `${numNights} คืน`;
+            document.getElementById('label-total-price').innerText = `฿${total.toLocaleString()}`;
+        }
+
+        // Submit Detailed Booking Form inside Modal
+        function submitDetailedBooking() {
+            closeBookingModal();
+            showSuccessToast();
+            document.getElementById('modal-form').reset();
+        }
+
+        // Toast Messages Action (Instead of dangerous Window.alert)
+        function showSuccessToast() {
+            const toast = document.getElementById('booking-toast');
+            toast.classList.remove('translate-x-full');
+            
+            // Auto hide after 6 seconds
+            setTimeout(() => {
+                closeToast();
+            }, 6000);
+        }
+
+        function closeToast() {
+            const toast = document.getElementById('booking-toast');
+            toast.classList.add('translate-x-full');
+        }
+    </script>
+</body>
+</html>
